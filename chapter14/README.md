@@ -68,6 +68,12 @@ From appendix F, with a note on why each is worth your time.
   function-calling agents succeeded on fewer than half the tasks). The same idea applies to the retention
   agent: script customer personas, replay them, and check that recommendations stay within policy.
 
+### If the agent reads customer messages
+
+The tools in listings 14.4 and 14.5 return account figures and a user ID, not free text. If you add a tool that returns
+chat logs or support tickets, mask the personal data in them before they reach the model. The
+[chapter 3 README](../chapter03/README.md#mask-personal-data-before-you-call-a-model-finpii) shows how with `finpii`.
+
 ---
 
 [All chapters](../README.md) · [Chapter 13](../chapter13/README.md)

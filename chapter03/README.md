@@ -47,6 +47,32 @@ From appendix F, with a note on why each is worth your time.
 - Islam et al., "FinanceBench: A new benchmark for financial question answering" (2023). [arXiv:2311.11944](https://arxiv.org/abs/2311.11944). Questions about public companies, answered from their filings. In the authors' tests, GPT-4-Turbo with a retrieval system answered incorrectly or refused to answer 81% of the sample questions. It is a sobering baseline for the litmus test in listing 3.1 and the RAG pattern in listing 3.2.
 - [Model Context Protocol documentation](https://modelcontextprotocol.io/): the current specification and SDKs, if you want to turn the conceptual MCP client in listing 3.5 into working code.
 
+### Mask personal data before you call a model: `finpii`
+
+Listing 3.1 sends an *anonymized* community post to each model. The book doesn't show that step in code.
+[`finpii`](https://github.com/datakim/finpii) is an open-source library by the author of this book (Apache 2.0, alpha, Python 3.10+)
+that does it on your own machine:
+
+```bash
+python -m pip install finpii
+```
+
+```python
+from finpii import scan
+
+post = "Hi, I'm Emily Carter, 212-555-0142. My FICO score is 742. Still bullish on $TECHCO, PT $150."
+print(scan(post, country="us").redact())
+# Hi, I'm [Name], [Phone number]. My FICO score is [Credit score]. Still bullish on $TECHCO, PT $150.
+```
+
+The ticker and the price target stay, so the model can still summarize the investment thesis.
+
+- Notebook: [Mask PII in finance documents before an LLM](https://www.kaggle.com/code/kimtaehun/mask-pii-in-finance-documents-before-an-llm)
+  compares regular expressions, Presidio and finpii, and shows how to put the real values back into the model's reply.
+- [Presidio](https://github.com/data-privacy-stack/presidio) is the best-known general-purpose alternative. Its default setup is
+  stronger than finpii's default mode on some items, such as US phone and passport numbers.
+- No tool finds everything. Test on your own documents and have a person check the result.
+
 ---
 
 [All chapters](../README.md) · [Chapter 2](../chapter02/README.md) · [Chapter 4](../chapter04/README.md)

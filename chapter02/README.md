@@ -37,6 +37,7 @@ From appendix F, with a note on why each is worth your time.
 ### Beyond the book
 
 - Sculley et al., ["Hidden technical debt in machine learning systems"](https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html), NeurIPS 2015: the maintenance costs of ML systems that a business case tends to leave out, from data dependencies to feedback loops. Read it before you promise an ROI number.
+- [`finpii`](https://github.com/datakim/finpii), an open-source library by the author: masks names, phone numbers and account numbers in a post before listing 2.1 or 2.2 sends it to a hosted model. See the [example in chapter 3](../chapter03/README.md#mask-personal-data-before-you-call-a-model-finpii).
 
 ---
 

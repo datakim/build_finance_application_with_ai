@@ -171,6 +171,17 @@ alpha, Python 3.10+). It goes with part 2 of the book:
   don't build: cash-flow features for underwriting, daily holdback simulation under sales shocks, and comparison
   with term loans on a dated-cash-flow basis. See the [chapter 5 README](chapter05/README.md#further-reading).
 
+## Related project: finpii
+
+[finpii](https://github.com/datakim/finpii) is an open-source library by the author that finds, grades and masks personal data in finance
+documents (Apache 2.0, alpha, Python 3.10+). Use it before you send customer text to a hosted model, as chapters 2 and 3
+do with community posts:
+
+- it covers names, account numbers and national IDs, and also credit scores, loan balances and arrears;
+- it runs on your own machine, and the default mode uses rules only, with no model or network access;
+- [try it in your browser](https://datakim.github.io/finpii/) without installing anything. The
+  [chapter 3 README](chapter03/README.md#mask-personal-data-before-you-call-a-model-finpii) has a short example.
+
 ## Questions and corrections
 
 Open an issue in this repository, or use the liveBook discussion forum for the book.
